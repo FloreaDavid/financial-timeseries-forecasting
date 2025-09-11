@@ -4,20 +4,9 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, classification_report
 
-
 def train_model_forest(df: pd.DataFrame, features, target="Target"):
     """
-    Train a Random Forest model for predicting price movement.
-
-    Parameters:
-    - df: DataFrame with features + target
-    - features: list of column names to use as features
-    - target: name of target column
-
-    Returns:
-    - model: trained RandomForestClassifier
-    - X_test: test features
-    - y_pred: predictions on X_test
+    Train Random Forest model and return predictions.
     """
     X = df[features]
     y = df[target]
@@ -30,7 +19,7 @@ def train_model_forest(df: pd.DataFrame, features, target="Target"):
         n_estimators=200,
         max_depth=5,
         random_state=42,
-        class_weight="balanced"  # ajută la dezechilibrele targetului
+        class_weight="balanced"
     )
     model.fit(X_train, y_train)
 
